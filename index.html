@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<!-- saved from url=(0039)https://clavicula-t.github.io/bean-lab/ -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>발아 중인 콩의 물질대사와 에너지대사 가상 실험</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;
+    background:#eef6f4;
+    color:#1f2d2b;
+  }
+  .wrap{max-width:1220px;margin:0 auto;padding:18px}
+  h1{margin:6px 0 4px;font-size:28px;color:#116b61}
+  .subtitle{margin:0 0 14px;color:#52615f;line-height:1.5}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+  .card{
+    background:white;
+    border:2px solid #cfe2dd;
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+  }
+  .card h2{margin:0 0 12px;font-size:21px;color:#0d6158}
+  .stepbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .step{
+    padding:8px 12px;border-radius:999px;background:#e3f2ee;color:#305c56;
+    font-weight:700;border:1px solid #bdd8d1;font-size:14px;
+  }
+  .step.active{background:#19a58f;color:white}
+  .setup{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;
+  }
+  .jar{
+    min-height:350px;
+    border:2px solid #bdd6d1;
+    border-radius:18px;
+    background:linear-gradient(#f9ffff,#edf8f5);
+    padding:12px;
+    position:relative;
+    overflow:hidden;
+  }
+  .jar h3{margin:0 0 8px;text-align:center;font-size:18px}
+  .container{
+    height:210px;width:200px;margin:8px auto 4px;position:relative;
+    border:5px solid #b9c9c6;border-top:14px solid #a6bbb7;
+    border-radius:0 0 34px 34px;background:rgba(221,244,239,.6);
+  }
+  .lid{
+    position:absolute;top:-24px;left:-10px;right:-10px;height:22px;
+    border-radius:16px;background:#98aaa6;border:3px solid #758c87;
+  }
+  .beans{position:absolute;left:16px;right:16px;bottom:13px;height:86px}
+  .bean{
+    position:absolute;width:28px;height:21px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #f7d58a, #b98234);
+    transform:rotate(var(--rot));
+    box-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  .sprout::after{
+    content:"";position:absolute;left:19px;top:-11px;width:22px;height:12px;
+    border-top:3px solid #79b95b;border-radius:60%;transform:rotate(-28deg);
+  }
+  .sensor{
+    position:absolute;
+    top:20px;
+    width:42px;
+    height:128px;
+    border-radius:15px;
+    border:2px solid #132e36;
+    color:white;
+    text-align:center;
+    font-size:10px;
+    padding-top:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,.28);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+    z-index:4;
+  }
+  .sensor::before{
+    content:"";
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:rgba(255,255,255,.92);
+    border:2px solid rgba(0,0,0,.22);
+    margin-bottom:3px;
+  }
+  .sensor::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:7px;
+    width:6px;
+    height:45px;
+    border-radius:8px;
+    transform:translateX(-50%);
+    background:linear-gradient(#dde7e8,#51686d 35%,#263d42);
+    border:1px solid #21353a;
+  }
+  .sensor .probe{
+    display:none;
+  }
+  .sensor .label{
+    font-weight:800;
+    line-height:1.12;
+    letter-spacing:-.3px;
+    position:relative;
+    z-index:2;
+  }
+  .sensor .unit{
+    font-size:9px;
+    opacity:.9;
+    margin-top:2px;
+    position:relative;
+    z-index:2;
+  }
+  .co2{
+    left:44px;
+    background:linear-gradient(#1d5463,#2aa0ad);
+  }
+  .tempSensor{
+    right:44px;
+    background:linear-gradient(#563a74,#8b66b1);
+  }
+  .sensorDrop{
+    position:absolute;
+    top:14px;
+    width:58px;
+    height:144px;
+    border:2px dashed #8fb3ab;
+    border-radius:18px;
+    background:rgba(255,255,255,.45);
+    z-index:2;
+  }
+  .sensorDrop.co2Drop{left:36px}
+  .sensorDrop.tempDrop{right:36px}
+  .sensorDrop.ready{
+    border-color:#19a58f;
+    background:rgba(233,251,247,.5);
+  }
+  .sensorChoice{
+    display:inline-block;
+    margin-top:54px;
+    padding:4px 6px;
+    border-radius:8px;
+    background:rgba(255,255,255,.72);
+    color:#23413d;
+    font-size:11px;
+    font-weight:800;
+    line-height:1.15;
+    pointer-events:none;
+  }
+  .readings{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px
+  }
+  .read{
+    border-radius:10px;background:#f2f8f7;border:1px solid #d6e5e2;
+    padding:8px;text-align:center;
+  }
+  .read b{display:block;font-size:12px;color:#65716f}
+  .read span{font-size:24px;font-weight:800;color:#114d46}
+  .inventory{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .item{
+    background:#fff9e8;border:2px solid #efcd75;border-radius:14px;
+    padding:10px 12px;cursor:grab;font-weight:700;user-select:none;
+  }
+  .drop{
+    min-height:46px;border:2px dashed #99bdb4;border-radius:12px;
+    padding:8px;background:#fbfffe;text-align:center;color:#5f6f6b;
+  }
+  button{
+    border:0;border-radius:12px;padding:11px 15px;margin:4px;
+    font-weight:800;cursor:pointer;background:#168f7d;color:white;font-size:15px;
+  }
+  button.secondary{background:#466c88}
+  button.warn{background:#d27b2b}
+  button:disabled{background:#b8b8b8;cursor:not-allowed}
+  .graphBox{
+    height:310px;border:2px solid #d8e7e3;border-radius:16px;background:#fbfffe;
+    padding:8px;position:relative;overflow:hidden;
+  }
+  canvas{width:100%;height:100%}
+  .result{
+    background:#f8fbff;border:2px solid #d8e2ef;border-radius:14px;padding:12px;
+    line-height:1.55;min-height:84px;
+  }
+  .badge{display:inline-block;background:#fff0b3;color:#4f4210;border-radius:999px;padding:5px 10px;font-weight:800}
+  .question{border-top:1px dashed #c8d8d4;margin-top:12px;padding-top:12px}
+  textarea{
+    width:100%;height:58px;border:1px solid #c4d6d2;border-radius:10px;
+    padding:8px;font-family:inherit;font-size:14px;resize:vertical;
+  }
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th,td{border:1px solid #b8cbc6;padding:8px;vertical-align:top}
+  th{background:#e5f3ef}
+  .hint{font-size:13px;color:#667572}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#eaf5f2;font-weight:700}
+  @media(max-width:950px){.grid,.setup,.compare{grid-template-columns:1fr}}
+
+  /* 스마트기기 대응 */
+  .item.selected{outline:3px solid #168f7d;background:#e9fbf7;transform:translateY(-1px)}
+  .drop,.sensorDrop,.item,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(22,143,125,.18)}
+  .mobileGuide{display:none;margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:#e9fbf7;border:1px solid #b9d9d2;color:#244b46;font-weight:700;line-height:1.45}
+  @media(max-width:720px){
+    .wrap{padding:10px}
+    h1{font-size:22px;line-height:1.25}
+    .subtitle{font-size:14px}
+    .card{padding:12px;border-radius:14px}
+    .card h2{font-size:18px}
+    .step{font-size:12px;padding:7px 9px}
+    .inventory{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .item{padding:12px 8px;text-align:center;font-size:14px;cursor:pointer}
+    .mobileGuide{display:block}
+    .jar{min-height:330px;padding:10px}
+    .container{width:min(200px,92vw);height:205px}
+    .sensorDrop{width:56px;height:136px}
+    .sensorDrop.co2Drop{left:26px}
+    .sensorDrop.tempDrop{right:26px}
+    .co2{left:34px!important}
+    .tempSensor{right:34px!important}
+    .read span{font-size:21px}
+    button{width:100%;margin:5px 0;padding:13px 14px;font-size:16px}
+    .graphBox{height:285px;padding:6px}
+    textarea{font-size:16px}
+    table,tbody,tr,th,td{display:block;width:100%}
+    th{display:none}
+    td{border-bottom:0}
+    tr{border:1px solid #b8cbc6;margin-bottom:8px;background:#fff}
+  }
+
+
+  /* PC·안드로이드·iOS 공통 안정화 */
+  html{ -webkit-text-size-adjust:100%; }
+  body{ padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right); }
+  .item[aria-disabled="true"]{opacity:.35!important;cursor:not-allowed!important;filter:grayscale(.15)}
+  .drop.targetHint,.sensorDrop.targetHint{border-color:#168f7d!important;background:#e9fbf7!important;box-shadow:0 0 0 3px rgba(22,143,125,.15)}
+  .statusLine{margin:8px 0 0;color:#35615b;font-size:13px;font-weight:700;min-height:20px}
+  @media(hover:none){
+    .item{cursor:pointer}
+    .sensorDrop{cursor:pointer}
+    .drop{cursor:pointer}
+  }
+  @media(max-width:420px){
+    .inventory{grid-template-columns:1fr}
+    .container{transform:scale(.95);transform-origin:top center;margin-bottom:-6px}
+    .sensorDrop.co2Drop{left:22px}
+    .sensorDrop.tempDrop{right:22px}
+    .co2{left:30px!important}
+    .tempSensor{right:30px!important}
+    .graphBox h3{font-size:16px}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>발아 중인 콩의 물질대사와 에너지대사 가상 실험</h1>
+  <p class="subtitle">마른 콩과 발아 중인 콩을 비교하여 CO₂ 농도와 온도 변화를 가상 센서로 측정합니다. 실제 MBL 장비 대신 클릭, 드래그, 실행 버튼으로 탐구 과정을 시연할 수 있습니다.</p>
+
+  <div class="card">
+    <div class="stepbar">
+      <span class="step active" id="s1">1 준비물 배치</span>
+      <span class="step active" id="s2">2 센서 연결</span>
+      <span class="step active" id="s3">3 측정 실행</span>
+      <span class="step" id="s4">4 결과 해석</span>
+    </div>
+    <h2>탐구 문제</h2>
+    <p><b>콩이 발아하는 동안 일어나는 물질대사와 에너지대사는 어떻게 확인할 수 있을까?</b></p>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="card">
+      <h2>1단계. 준비물과 센서를 장치에 배치하기</h2>
+      <p class="hint">PC에서는 준비물을 드래그하거나 클릭해서 배치할 수 있고, 스마트기기에서는 준비물·센서를 먼저 누른 뒤 넣을 곳을 누르면 됩니다. 일부 센서만 연결해도 그 조합대로 측정됩니다.</p>
+      <div class="mobileGuide">스마트기기에서는 준비물이나 센서를 먼저 한 번 누른 뒤, 넣을 곳을 다시 누르세요.</div>
+      <div class="statusLine" id="touchStatus">준비물 또는 센서를 선택하세요.</div>
+      <div class="inventory">
+        <div class="item" draggable="true" data-type="sprout" style="opacity: 0.35;">발아 중인 콩 100 g</div>
+        <div class="item" draggable="true" data-type="dry" style="opacity: 0.35;">마른 콩 100 g</div>
+        <div class="item" draggable="false" data-type="co2" style="opacity: 0.35; cursor: not-allowed;">CO₂ 농도 센서</div>
+        <div class="item" draggable="false" data-type="temp" style="opacity: 0.35; cursor: not-allowed;">온도 센서</div>
+      </div>
+
+      <div class="setup">
+        <div class="jar" data-jar="A">
+          <h3>바이오챔버 A</h3>
+          <div class="drop" data-accept="sprout" style="border-color: rgb(25, 165, 143); background: rgb(233, 251, 247);">발아 중인 콩 100 g 배치 완료</div>
+          <div class="container">
+            <div class="lid"></div>
+            <div class="sensorDrop co2Drop ready" data-slot="left" title="센서를 여기에 놓으세요" style="border-color: rgb(210, 123, 43); background: rgba(255, 240, 220, 0.72); display: none;"><span class="sensorChoice">센서<br>놓는 곳</span></div>
+            <div class="sensorDrop tempDrop ready" data-slot="right" title="센서를 여기에 놓으세요" style="border-color: rgb(210, 123, 43); background: rgba(255, 240, 220, 0.72); display: none;"><span class="sensorChoice">센서<br>놓는 곳</span></div>
+            <div class="sensor co2" style="display:none"><span class="label">CO₂<br>센서</span><span class="unit">ppm</span><div class="probe"></div></div>
+            <div class="sensor tempSensor" style="display:none"><span class="label">온도<br>센서</span><span class="unit">℃</span><div class="probe"></div></div>
+            <div class="beans" id="beansA"><div class="bean sprout" style="left: 15.5029px; top: 69.9865px; --rot: -6.0717538802907995deg;"></div><div class="bean" style="left: 132.935px; top: 24.2829px; --rot: -23.556756472277804deg;"></div><div class="bean sprout" style="left: 16.1963px; top: 12.4428px; --rot: -36.1379738586293deg;"></div><div class="bean" style="left: 107.926px; top: 56.7968px; --rot: -32.36806036298368deg;"></div><div class="bean sprout" style="left: 20.676px; top: 62.2957px; --rot: -21.19678055372873deg;"></div><div class="bean" style="left: 98.8135px; top: 54.9715px; --rot: 36.44561772592334deg;"></div><div class="bean sprout" style="left: 74.2811px; top: 65.3022px; --rot: -6.281060408600034deg;"></div><div class="bean" style="left: 45.1587px; top: 61.9974px; --rot: 31.235202391784654deg;"></div><div class="bean sprout" style="left: 4.19215px; top: 37.772px; --rot: 38.68395365814072deg;"></div><div class="bean" style="left: 3.83679px; top: 19.0992px; --rot: 15.09325646895364deg;"></div><div class="bean sprout" style="left: 129.187px; top: 44.5723px; --rot: 16.08722717733893deg;"></div><div class="bean" style="left: 127.879px; top: 37.6053px; --rot: -1.49358769119889deg;"></div><div class="bean sprout" style="left: 125.789px; top: 63.0784px; --rot: -12.073084243188703deg;"></div><div class="bean" style="left: 82.0677px; top: 39.2525px; --rot: -27.381917658289254deg;"></div><div class="bean sprout" style="left: 14.5859px; top: 37.5082px; --rot: 34.26432984763025deg;"></div><div class="bean" style="left: 79.8876px; top: 27.2588px; --rot: -18.998466444726745deg;"></div><div class="bean sprout" style="left: 98.6845px; top: 24.2744px; --rot: 30.070076936232283deg;"></div><div class="bean" style="left: 119.89px; top: 59.3858px; --rot: 21.637845362978354deg;"></div><div class="bean sprout" style="left: 123.618px; top: 32.2516px; --rot: 8.859861395376441deg;"></div><div class="bean" style="left: 46.74px; top: 47.3865px; --rot: 28.51702301461026deg;"></div><div class="bean sprout" style="left: 39.7145px; top: 61.563px; --rot: -0.8685699935433249deg;"></div><div class="bean" style="left: 121.202px; top: 36.8584px; --rot: -7.818051014589464deg;"></div></div>
+          <div class="sensor co2" style="display: flex; left: 44px; right: auto;"><span class="label">CO₂<br>센서</span><span class="unit">ppm</span><div class="probe"></div></div><div class="sensor tempSensor" style="display: flex; right: 44px; left: auto;"><span class="label">온도<br>센서</span><span class="unit">℃</span><div class="probe"></div></div></div>
+          <div class="readings">
+            <div class="read"><b>CO₂ 농도</b><span id="co2A">420</span><small> ppm</small></div>
+            <div class="read"><b>온도</b><span id="tempA">22.0</span><small> ℃</small></div>
+          </div>
+        </div>
+
+        <div class="jar" data-jar="B">
+          <h3>바이오챔버 B</h3>
+          <div class="drop" data-accept="dry" style="border-color: rgb(25, 165, 143); background: rgb(233, 251, 247);">마른 콩 100 g 배치 완료</div>
+          <div class="container">
+            <div class="lid"></div>
+            <div class="sensorDrop co2Drop ready" data-slot="left" title="센서를 여기에 놓으세요" style="border-color: rgb(210, 123, 43); background: rgba(255, 240, 220, 0.72); display: none;"><span class="sensorChoice">센서<br>놓는 곳</span></div>
+            <div class="sensorDrop tempDrop ready" data-slot="right" title="센서를 여기에 놓으세요" style="border-color: rgb(210, 123, 43); background: rgba(255, 240, 220, 0.72); display: none;"><span class="sensorChoice">센서<br>놓는 곳</span></div>
+            <div class="sensor co2" style="display:none"><span class="label">CO₂<br>센서</span><span class="unit">ppm</span><div class="probe"></div></div>
+            <div class="sensor tempSensor" style="display:none"><span class="label">온도<br>센서</span><span class="unit">℃</span><div class="probe"></div></div>
+            <div class="beans" id="beansB"><div class="bean" style="left: 100.697px; top: 67.2422px; --rot: 5.315035427609665deg;"></div><div class="bean" style="left: 73.0334px; top: 16.6305px; --rot: 26.175154347289023deg;"></div><div class="bean" style="left: 117.371px; top: 41.424px; --rot: 13.279199351439892deg;"></div><div class="bean" style="left: 95.4189px; top: 48.4555px; --rot: -22.50205799347558deg;"></div><div class="bean" style="left: 57.6163px; top: 42.4979px; --rot: -26.022690669697248deg;"></div><div class="bean" style="left: 94.1631px; top: 45.1654px; --rot: 0.10259998976174955deg;"></div><div class="bean" style="left: 65.06px; top: 47.1581px; --rot: 2.029290466663184deg;"></div><div class="bean" style="left: 87.7681px; top: 21.3415px; --rot: 23.205971998039203deg;"></div><div class="bean" style="left: 83.9666px; top: 32.6423px; --rot: -31.22885352714393deg;"></div><div class="bean" style="left: 94.3896px; top: 47.9101px; --rot: -21.574533598646973deg;"></div><div class="bean" style="left: 78.987px; top: 57.4392px; --rot: 32.41174015931372deg;"></div><div class="bean" style="left: 82.9152px; top: 64.003px; --rot: 10.833384194647387deg;"></div><div class="bean" style="left: 100.334px; top: 39.298px; --rot: -35.805380835232654deg;"></div><div class="bean" style="left: 81.7327px; top: 17.6397px; --rot: 27.63384668193818deg;"></div><div class="bean" style="left: 73.6013px; top: 13.9209px; --rot: -22.734629708721165deg;"></div><div class="bean" style="left: 63.7489px; top: 39.1579px; --rot: 11.896556360605274deg;"></div><div class="bean" style="left: 105.898px; top: 63.9254px; --rot: 17.1974918746146deg;"></div><div class="bean" style="left: 46.6678px; top: 28.5947px; --rot: -25.806081171230637deg;"></div><div class="bean" style="left: 12.21px; top: 27.2582px; --rot: -1.1249047440596058deg;"></div><div class="bean" style="left: 131.128px; top: 56.0214px; --rot: -8.116384469076856deg;"></div><div class="bean" style="left: 3.06926px; top: 44.0765px; --rot: 28.007828133128314deg;"></div><div class="bean" style="left: 125.778px; top: 48.095px; --rot: 8.22176253396357deg;"></div></div>
+          <div class="sensor co2" style="display: flex; left: 44px; right: auto;"><span class="label">CO₂<br>센서</span><span class="unit">ppm</span><div class="probe"></div></div><div class="sensor tempSensor" style="display: flex; right: 44px; left: auto;"><span class="label">온도<br>센서</span><span class="unit">℃</span><div class="probe"></div></div></div>
+          <div class="readings">
+            <div class="read"><b>CO₂ 농도</b><span id="co2B">420</span><small> ppm</small></div>
+            <div class="read"><b>온도</b><span id="tempB">22.0</span><small> ℃</small></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="secondary" onclick="startMeasurement()">20분 측정 실행</button>
+      <button class="warn" onclick="resetAll()">처음으로</button>
+    </div>
+
+    <div class="card">
+      <h2>2단계. MBL 그래프 확인하기</h2>
+      <div style="display:grid;grid-template-columns:1fr;gap:12px">
+<div class="graphBox">
+<h3 style="margin:4px 0 8px">CO₂ 농도 변화 그래프</h3>
+<canvas id="co2Graph" width="502" height="225" style="width: 100%; height: 225px;"></canvas>
+</div>
+<div class="graphBox">
+<h3 style="margin:4px 0 8px">온도 변화 그래프</h3>
+<canvas id="tempGraph" width="502" height="225" style="width: 100%; height: 225px;"></canvas>
+</div>
+</div>
+      <div class="result" id="result">
+        <textarea id="studentResult" placeholder="센서가 연결되었습니다. 남은 배치: CO₂ 센서 0회, 온도 센서 0회. 일부만 배치해도 실행할 수 있습니다."></textarea>
+      </div>
+
+      <div class="question">
+        <h2>3단계. 결과와 정리</h2>
+        <table>
+          <tbody><tr><th>정리할 내용</th><th>내 생각</th></tr>
+          <tr>
+            <td>CO₂ 농도 변화가 더 크게 나타난 것은?</td>
+            <td><textarea placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td>온도 변화가 더 크게 나타난 것은?</td>
+            <td><textarea placeholder=""></textarea></td>
+          </tr>
+          <tr>
+            <td>이 결과를 물질대사와 에너지대사로 설명하기</td>
+            <td><textarea placeholder=""></textarea></td>
+          </tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>핵심 해석</h2>
+    <div class="compare">
+      <p><span class="pill">물질대사</span><br>발아 중인 콩은 저장 양분을 분해하고, 세포호흡 과정에서 이산화 탄소를 방출합니다. 그래서 CO₂ 농도 증가로 물질대사를 확인할 수 있습니다.</p>
+      <p><span class="pill">에너지대사</span><br>세포호흡으로 생명 활동에 필요한 에너지를 얻는 과정에서 일부 에너지가 열로 방출됩니다. 그래서 온도 상승으로 에너지대사를 확인할 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedItem = null;
+let placed = {sprout:false, dry:false};
+let sensorCounts = {co2:0, temp:0};
+let chamberSensors = {A:{co2:false,temp:false}, B:{co2:false,temp:false}};
+let data = [];
+let measuringTimer = null;
+
+const co2Canvas = document.getElementById("co2Graph");
+const tempCanvas = document.getElementById("tempGraph");
+const co2Ctx = co2Canvas.getContext("2d");
+const tempCtx = tempCanvas.getContext("2d");
+
+function $(sel, root=document){ return root.querySelector(sel); }
+function $all(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+function dpr(){ return Math.max(1, window.devicePixelRatio || 1); }
+function status(msg){
+  const line = document.getElementById("touchStatus");
+  if(line) line.textContent = msg;
+  const box = document.getElementById("studentResult");
+  if(box) box.placeholder = msg;
+}
+function itemName(type){
+  return type === "sprout" ? "발아 중인 콩 100 g" :
+         type === "dry" ? "마른 콩 100 g" :
+         type === "co2" ? "CO₂ 농도 센서" : "온도 센서";
+}
+function activateStep(n){
+  for(let i=1;i<=4;i++) document.getElementById("s"+i).classList.toggle("active", i<=n);
+}
+
+function resizeCanvas(){
+  [co2Canvas,tempCanvas].forEach(c=>{
+    const box = c.parentElement.getBoundingClientRect();
+    const ratio = dpr();
+    const cssW = Math.max(300, box.width - 16);
+    const cssH = window.innerWidth < 520 ? 210 : 225;
+    c.width = Math.round(cssW * ratio);
+    c.height = Math.round(cssH * ratio);
+    c.style.width = "100%";
+    c.style.height = cssH + "px";
+  });
+  co2Ctx.setTransform(dpr(),0,0,dpr(),0,0);
+  tempCtx.setTransform(dpr(),0,0,dpr(),0,0);
+  drawGraph();
+}
+window.addEventListener("resize", resizeCanvas);
+window.addEventListener("orientationchange", () => setTimeout(resizeCanvas, 250));
+
+function makeBeans(target, sprout=false){
+  const box = document.getElementById(target);
+  box.innerHTML = "";
+  for(let i=0;i<22;i++){
+    const b=document.createElement("div");
+    b.className="bean"+(sprout && i%2===0 ? " sprout":"");
+    b.style.left=(Math.random()*135)+"px";
+    b.style.top=(Math.random()*58+12)+"px";
+    b.style.setProperty("--rot",(Math.random()*80-40)+"deg");
+    box.appendChild(b);
+  }
+}
+
+function setItemDisabled(item, disabled){
+  item.setAttribute("aria-disabled", disabled ? "true" : "false");
+  item.draggable = !disabled;
+  item.style.cursor = disabled ? "not-allowed" : "grab";
+}
+function clearSelection(){
+  $all(".item").forEach(x=>x.classList.remove("selected"));
+  $all(".drop,.sensorDrop").forEach(x=>x.classList.remove("targetHint"));
+  selectedItem = null;
+}
+function selectItem(item){
+  if(item.getAttribute("aria-disabled") === "true"){
+    status(item.textContent.trim() + "은(는) 이미 필요한 만큼 배치되었습니다.");
+    return;
+  }
+  clearSelection();
+  selectedItem = item;
+  item.classList.add("selected");
+  const type = item.dataset.type;
+  if(type === "sprout" || type === "dry"){
+    $all(`.drop[data-accept="${type}"]`).forEach(x=>x.classList.add("targetHint"));
+  }else{
+    $all(".sensorDrop").forEach(x=>x.classList.add("targetHint"));
+  }
+  status("선택됨: " + item.textContent.trim() + " → 넣을 곳을 누르거나 드래그하세요.");
+}
+
+function placeBean(drop, item){
+  if(!item) return;
+  const type = item.dataset.type;
+  const accept = drop.dataset.accept;
+  if(type === "co2" || type === "temp"){
+    status("센서는 챔버 안의 점선 영역에 놓으세요.");
+    return;
+  }
+  if(type !== accept){
+    status("이 준비물은 다른 챔버에 넣어야 합니다.");
+    drop.style.background="#fff0f0";
+    setTimeout(()=>{ if(!placed[accept]) drop.style.background="#fbfffe"; },700);
+    return;
+  }
+  placed[type]=true;
+  drop.textContent = item.textContent.trim() + " 배치 완료";
+  drop.style.borderColor="#19a58f";
+  drop.style.background="#e9fbf7";
+  setItemDisabled(item, true);
+  if(type === "sprout") makeBeans("beansA", true);
+  if(type === "dry") makeBeans("beansB", false);
+  activateStep(2);
+  status(item.textContent.trim() + " 배치 완료. 이제 센서를 연결하세요.");
+  clearSelection();
+}
+
+function addSensorVisual(zone, type){
+  const sensorEl = document.createElement("div");
+  sensorEl.className = "sensor " + (type === "co2" ? "co2" : "tempSensor");
+  sensorEl.style.display = "flex";
+  sensorEl.innerHTML = type === "co2"
+    ? '<span class="label">CO₂<br>센서</span><span class="unit">ppm</span><div class="probe"></div>'
+    : '<span class="label">온도<br>센서</span><span class="unit">℃</span><div class="probe"></div>';
+  if(zone.dataset.slot === "left"){
+    sensorEl.style.left = "44px";
+    sensorEl.style.right = "auto";
+  }else{
+    sensorEl.style.right = "44px";
+    sensorEl.style.left = "auto";
+  }
+  zone.parentElement.appendChild(sensorEl);
+}
+
+function placeSensor(zone, item){
+  if(!item) return;
+  const type = item.dataset.type;
+  if(type !== "co2" && type !== "temp"){
+    status("콩은 챔버 위쪽의 콩 넣는 칸에 넣으세요.");
+    return;
+  }
+  const jar = zone.closest(".jar").dataset.jar;
+  if(chamberSensors[jar][type]){
+    status("같은 챔버에 같은 센서를 두 번 놓을 수는 없습니다.");
+    return;
+  }
+  if(sensorCounts[type] >= 2){
+    status(itemName(type) + "는 이미 두 챔버에 모두 사용했습니다.");
+    setItemDisabled(item, true);
+    clearSelection();
+    return;
+  }
+  chamberSensors[jar][type] = true;
+  sensorCounts[type] += 1;
+  addSensorVisual(zone, type);
+  zone.classList.add("ready");
+  zone.style.display="none";
+  if(sensorCounts[type] >= 2) setItemDisabled(item, true);
+  activateStep(3);
+  status("센서 연결 완료. 남은 배치: CO₂ 센서 " + (2-sensorCounts.co2) + "회, 온도 센서 " + (2-sensorCounts.temp) + "회.");
+  clearSelection();
+}
+
+function handleDrop(e, target){
+  e.preventDefault();
+  const type = e.dataTransfer.getData("text/plain");
+  const item = $(`.item[data-type="${type}"]`);
+  if(!item) return;
+  if(target.classList.contains("drop")) placeBean(target, item);
+  else placeSensor(target, item);
+}
+
+$all(".item").forEach(item=>{
+  item.setAttribute("role","button");
+  item.setAttribute("tabindex","0");
+  item.addEventListener("click",()=>selectItem(item));
+  item.addEventListener("keydown",e=>{
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      selectItem(item);
+    }
+  });
+  item.addEventListener("dragstart",e=>{
+    if(item.getAttribute("aria-disabled") === "true"){
+      e.preventDefault();
+      return;
+    }
+    e.dataTransfer.setData("text/plain", item.dataset.type);
+    e.dataTransfer.effectAllowed = "copy";
+    selectItem(item);
+  });
+});
+$all(".drop").forEach(drop=>{
+  drop.setAttribute("role","button");
+  drop.setAttribute("tabindex","0");
+  drop.addEventListener("click",()=>placeBean(drop, selectedItem));
+  drop.addEventListener("keydown",e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); placeBean(drop, selectedItem); }});
+  drop.addEventListener("dragover",e=>e.preventDefault());
+  drop.addEventListener("drop",e=>handleDrop(e, drop));
+});
+$all(".sensorDrop").forEach(zone=>{
+  zone.setAttribute("role","button");
+  zone.setAttribute("tabindex","0");
+  zone.addEventListener("click",()=>placeSensor(zone, selectedItem));
+  zone.addEventListener("keydown",e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); placeSensor(zone, selectedItem); }});
+  zone.addEventListener("dragover",e=>e.preventDefault());
+  zone.addEventListener("drop",e=>handleDrop(e, zone));
+});
+
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".item,.drop,.sensorDrop")){
+    // 입력창이나 버튼을 누를 때 선택 상태를 유지하지 않아도 되게 정리
+    if(!e.target.closest("textarea,button")) clearSelection();
+  }
+});
+
+function startMeasurement(){
+  if(!placed.sprout || !placed.dry || (sensorCounts.co2 + sensorCounts.temp) === 0){
+    status("콩을 배치하고, CO₂ 농도 센서나 온도 센서 중 하나 이상을 챔버에 배치한 뒤 측정하세요.");
+    return;
+  }
+  if(measuringTimer) clearInterval(measuringTimer);
+  activateStep(4);
+  data=[];
+  let t=0;
+  measuringTimer=setInterval(()=>{
+    const co2A = 420 + t*28 + Math.round(Math.sin(t/2)*8);
+    const co2B = 420 + t*6 + Math.round(Math.sin(t/3)*3);
+    const tempA = 22 + t*0.075 + Math.sin(t/4)*0.05;
+    const tempB = 22 + t*0.018 + Math.sin(t/5)*0.03;
+    data.push({t,co2A,co2B,tempA,tempB});
+    document.getElementById("co2A").textContent = chamberSensors.A.co2 ? co2A : "—";
+    document.getElementById("co2B").textContent = chamberSensors.B.co2 ? co2B : "—";
+    document.getElementById("tempA").textContent = chamberSensors.A.temp ? tempA.toFixed(1) : "—";
+    document.getElementById("tempB").textContent = chamberSensors.B.temp ? tempB.toFixed(1) : "—";
+    drawGraph();
+    status(t + "분 경과: 그래프를 관찰하고 결과를 직접 적어 보세요.");
+    t += 2;
+    if(t > 20){
+      clearInterval(measuringTimer);
+      measuringTimer = null;
+      status("측정이 끝났습니다. CO₂ 농도 변화와 온도 변화를 비교하여 결과를 정리하세요.");
+    }
+  },900);
+}
+
+function drawAxes(ctx,w,h,plot,yStart,yEnd,yLabel){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#fbfffe";
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#ffffff";
+  ctx.fillRect(plot.left, plot.top, plot.width, plot.height);
+  ctx.strokeStyle="#e5eeeb";
+  ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y = plot.top + (plot.height/4)*i;
+    ctx.beginPath(); ctx.moveTo(plot.left,y); ctx.lineTo(plot.right,y); ctx.stroke();
+  }
+  for(let i=0;i<=4;i++){
+    const x = plot.left + (plot.width/4)*i;
+    ctx.beginPath(); ctx.moveTo(x,plot.top); ctx.lineTo(x,plot.bottom); ctx.stroke();
+  }
+  ctx.strokeStyle="#78908a";
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(plot.left,plot.top);
+  ctx.lineTo(plot.left,plot.bottom);
+  ctx.lineTo(plot.right,plot.bottom);
+  ctx.stroke();
+  ctx.fillStyle="#263330";
+  ctx.font="13px Malgun Gothic, Apple SD Gothic Neo, Arial";
+  ctx.textAlign="left";
+  ctx.fillText(yLabel, 8, 18);
+  ctx.fillText("시간(분)", Math.max(plot.left, plot.right-52), h-8);
+  ctx.font="12px Malgun Gothic, Apple SD Gothic Neo, Arial";
+  ctx.textAlign="right";
+  ctx.fillText(yEnd, plot.left-8, plot.top+5);
+  ctx.fillText(yStart, plot.left-8, plot.bottom+4);
+  ctx.textAlign="center";
+  ctx.fillText("0", plot.left, plot.bottom+18);
+  ctx.fillText("20", plot.right, plot.bottom+18);
+}
+function drawLegend(ctx,x,y,colorA,colorB){
+  ctx.font="12px Malgun Gothic, Apple SD Gothic Neo, Arial";
+  ctx.textAlign="left";
+  ctx.fillStyle=colorA; ctx.fillRect(x,y,18,4);
+  ctx.fillStyle="#263330"; ctx.fillText("챔버 A", x+24, y+5);
+  ctx.fillStyle=colorB; ctx.fillRect(x+82,y,18,4);
+  ctx.fillStyle="#263330"; ctx.fillText("챔버 B", x+106, y+5);
+}
+function plotLine(ctx, key, color, min, max, plot){
+  if(data.length < 2) return;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(plot.left, plot.top, plot.width, plot.height); ctx.clip();
+  ctx.strokeStyle=color; ctx.lineWidth=3; ctx.beginPath();
+  data.forEach((d,i)=>{
+    const x = plot.left + (d.t/20) * plot.width;
+    const value = Math.min(max, Math.max(min, d[key]));
+    const y = plot.bottom - ((value-min)/(max-min)) * plot.height;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  const last = data[data.length-1];
+  if(last){
+    const x = plot.left + (last.t/20) * plot.width;
+    const value = Math.min(max, Math.max(min, last[key]));
+    const y = plot.bottom - ((value-min)/(max-min)) * plot.height;
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawGraph(){
+  const compact = window.innerWidth < 520;
+  const left = compact ? 62 : 76;
+  let w=co2Canvas.clientWidth || 320, h=co2Canvas.clientHeight || 225;
+  let p1={left, top:34, right:w-22, bottom:h-34};
+  p1.width=p1.right-p1.left; p1.height=p1.bottom-p1.top;
+  drawAxes(co2Ctx,w,h,p1,"420 ppm","1000 ppm","CO₂ 농도(ppm)");
+  drawLegend(co2Ctx,p1.left+8,16,"#d62b2b","#f39a21");
+  if(chamberSensors.A.co2) plotLine(co2Ctx,"co2A","#d62b2b",420,1000,p1);
+  if(chamberSensors.B.co2) plotLine(co2Ctx,"co2B","#f39a21",420,1000,p1);
+
+  w=tempCanvas.clientWidth || 320; h=tempCanvas.clientHeight || 225;
+  let p2={left, top:34, right:w-22, bottom:h-34};
+  p2.width=p2.right-p2.left; p2.height=p2.bottom-p2.top;
+  drawAxes(tempCtx,w,h,p2,"22℃","24℃","온도(℃)");
+  drawLegend(tempCtx,p2.left+8,16,"#1c69d6","#72a7ef");
+  if(chamberSensors.A.temp) plotLine(tempCtx,"tempA","#1c69d6",22,24,p2);
+  if(chamberSensors.B.temp) plotLine(tempCtx,"tempB","#72a7ef",22,24,p2);
+}
+
+function resetAll(){
+  if(measuringTimer) clearInterval(measuringTimer);
+  measuringTimer = null;
+  placed={sprout:false,dry:false};
+  sensorCounts={co2:0,temp:0};
+  chamberSensors={A:{co2:false,temp:false},B:{co2:false,temp:false}};
+  data=[];
+  clearSelection();
+  $all(".drop").forEach((d,i)=>{
+    d.textContent = i===0 ? "여기에 발아 중인 콩을 넣으세요" : "여기에 마른 콩을 넣으세요";
+    d.style.borderColor="#99bdb4";
+    d.style.background="#fbfffe";
+  });
+  $all(".sensor").forEach(x=>x.remove());
+  $all(".sensorDrop").forEach(x=>{
+    x.style.display="block";
+    x.classList.remove("ready","targetHint");
+    x.style.borderColor="#8fb3ab";
+    x.style.background="rgba(255,255,255,.45)";
+  });
+  $all(".item").forEach(x=>{
+    x.style.opacity=1;
+    setItemDisabled(x, false);
+  });
+  document.getElementById("beansA").innerHTML="";
+  document.getElementById("beansB").innerHTML="";
+  document.getElementById("co2A").textContent="420";
+  document.getElementById("co2B").textContent="420";
+  document.getElementById("tempA").textContent="22.0";
+  document.getElementById("tempB").textContent="22.0";
+  document.getElementById("studentResult").value='';
+  activateStep(1);
+  status("준비물 또는 센서를 선택하세요. PC는 드래그도 가능합니다.");
+  drawGraph();
+}
+
+resetAll();
+resizeCanvas();
+</script>
+</body></html>
